@@ -1,59 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desafio 01 - Cartão de Visitas Digital</title>
+  <title>Desafio 01 - Marina Costa Fotografia</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f5f7; }
+    .navbar, footer { background: #211923; }
+    .card { border-radius: 20px; }
+    .foto { width: 130px; height: 130px; object-fit: cover; }
+    .destaque { background: #e94f87; }
+    .btn-rosa { background: #e94f87; color: white; }
+    .btn-rosa:hover { background: #c93670; color: white; }
+    .text-rosa { color: #e94f87; }
+  </style>
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">DS • Bootstrap 5</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPortifolio" aria-controls="menuPortifolio" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="collapse navbar-collapse" id="menuPortifolio">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-          <li class="nav-item"><a class="nav-link active" href="desafio01.html">Desafio 01</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio03.html">Desafio 03</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio05.html">Desafio 05</a></li>
-        </ul>
-      </div>
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="../index.html">NEXUS DIGITAL</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link active" href="desafio01.html">Desafio 01</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio03.html">Desafio 03</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio05.html">Desafio 05</a></li>
+      </ul>
     </div>
-  </nav>
+  </div>
+</nav>
 
-  <main class="container my-5 flex-grow-1 d-flex align-items-center">
-    <div class="card mx-auto shadow-sm border-0" style="max-width: 400px;">
-      <div class="card-header bg-danger text-white text-center py-3">
-        <span class="badge bg-warning text-dark">Consultoria & Design</span>
-      </div>
-      <div class="card-body text-center p-4">
-        <img src="https://placehold.co/128x128/dc3545/ffffff?text=NP" alt="Foto de Perfil" class="rounded-circle mb-3 border border-3 border-danger">
-        <h3 class="card-title fw-bold">Serjão Berranteirio</h3>
-        <p class="text-danger fw-semibold mb-3">Designer & Desenvolvedor Web</p>
-        <p class="card-text text-muted mb-4">Criação de identidades visuais vibrantes, interfaces modernas e soluções digitais responsivas em Campo Largo.</p>
-        
-        <div class="d-grid gap-2">
-          <a href="#" class="btn btn-danger">Agendar Consultoria</a>
-          <a href="#" class="btn btn-warning text-dark fw-semibold">Ver Portfólio</a>
-          <a href="#" class="btn btn-outline-danger">Contato via WhatsApp</a>
-        </div>
-      </div>
+<main class="container my-5 flex-grow-1 d-flex align-items-center justify-content-center">
+  <div class="card border-0 shadow-lg mx-auto" style="max-width: 430px;">
+    <div class="destaque text-white text-center p-4 rounded-top">
+      <span class="badge bg-light text-dark">FOTOGRAFIA • ARTE • CRIATIVIDADE</span>
+      <h2 class="fw-bold mt-3 mb-0">MARINA COSTA</h2>
+      <small>Transformando momentos em memórias.</small>
     </div>
-  </main>
-
-  <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
-    <div class="container">
-      <small>Curso Técnico em Desenvolvimento de Sistemas • SESI/SENAI Campo Largo</small>
+    <div class="card-body text-center p-4">
+      <img src="images.jfif" alt="Perfil de Marina Costa" class="foto rounded-circle border border-4 border-white shadow mb-3">
+      <h3 class="fw-bold">Marina Costa</h3>
+      <p class="text-rosa fw-semibold">Fotógrafa & Diretora Criativa</p>
+      <p class="text-muted">Especialista em fotografia de eventos, ensaios pessoais e produção de conteúdo visual. Registrando histórias com sensibilidade e criatividade.</p>
+      <div class="d-grid gap-2">
+        <a href="https://wa.me/5541999999999" class="btn btn-rosa fw-semibold">Agendar Ensaio</a>
+        <a href="#" class="btn btn-outline-dark">Conhecer Portfólio</a>
+        <a href="mailto:contato@marinacosta.com" class="btn btn-outline-secondary">Enviar E-mail</a>
+      </div>
+      <p class="small text-muted mt-4 mb-0">Curitiba e região • Atendimento com hora marcada</p>
     </div>
-  </footer>
+  </div>
+</main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="text-white-50 text-center py-3 mt-auto">
+  <small>NEXUS DIGITAL • Projeto acadêmico Bootstrap 5</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,138 +1,190 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desafio 05 - Painel de Controle Operacional</title>
+  <title>Desafio 05 - LogiTrack Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f3f8; }
+    .navbar, footer { background: #14213d; }
+    .titulo { color: #14213d; }
+    .card { border: 0; border-radius: 14px; }
+    .numero { font-size: 30px; font-weight: bold; }
+    .verde { color: #198754; }
+    .azul { color: #0d6efd; }
+    .laranja { color: #fd7e14; }
+    .btn-log { background: #14213d; color: white; }
+    .btn-log:hover { background: #263f68; color: white; }
+  </style>
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">DS • Bootstrap 5</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPortifolio" aria-controls="menuPortifolio" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="collapse navbar-collapse" id="menuPortifolio">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio01.html">Desafio 01</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio03.html">Desafio 03</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
-          <li class="nav-item"><a class="nav-link active" href="desafio05.html">Desafio 05</a></li>
-        </ul>
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="../index.html">NEXUS DIGITAL</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio01.html">Desafio 01</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio03.html">Desafio 03</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
+        <li class="nav-item"><a class="nav-link active" href="desafio05.html">Desafio 05</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5 flex-grow-1">
+
+  <div class="alert alert-info alert-dismissible fade show border-0 shadow-sm" role="alert">
+    <strong>Atualização:</strong> O sistema LogiTrack está operando normalmente. 3 entregas estão em andamento.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+      <span class="badge bg-primary mb-2">CENTRAL DE OPERAÇÕES</span>
+      <h2 class="titulo fw-bold mb-0">Painel de Logística</h2>
+      <p class="text-muted mb-0">Acompanhe suas entregas em tempo real.</p>
+    </div>
+    <button class="btn btn-log fw-semibold" data-bs-toggle="modal" data-bs-target="#modalNovo">
+      + Nova Entrega
+    </button>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm p-3">
+        <p class="text-muted mb-1">Total de entregas</p>
+        <div class="numero azul">05</div>
+        <small class="text-muted">Registros cadastrados</small>
       </div>
     </div>
-  </nav>
-
-  <main class="container my-5 flex-grow-1">
-    <div class="alert alert-warning alert-dismissible fade show shadow-sm border-0" role="alert">
-      <strong>Aviso Operacional:</strong> 2 entregas expressas aguardando despacho no setor Centro.
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
-    </div>
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h2 class="fw-bold mb-0">Controle de Logística</h2>
-      <button class="btn btn-danger fw-semibold" data-bs-toggle="modal" data-bs-target="#modalNovoRegistro">
-        + Novo Registro
-      </button>
-    </div>
-    
-    <div class="card shadow-sm">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="table-dark">
-            <tr>
-              <th>#ID</th>
-              <th>Destinatário</th>
-              <th>Rota / Bairro</th>
-              <th>Status</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>#01</td>
-              <td>Sweet Heaven Confeitaria</td>
-              <td>Centro - Campo Largo</td>
-              <td><span class="badge bg-info text-dark">Finalizado</span></td>
-              <td><button class="btn btn-sm btn-outline-dark">Detalhes</button></td>
-            </tr>
-            <tr>
-              <td>#02</td>
-              <td>Anarchy Arena Games</td>
-              <td>Vila Bancária</td>
-              <td><span class="badge bg-warning text-dark">Em Rota</span></td>
-              <td><button class="btn btn-sm btn-outline-dark">Detalhes</button></td>
-            </tr>
-            <tr>
-              <td>#03</td>
-              <td>Estúdio Pop Art</td>
-              <td>Águas Claras</td>
-              <td><span class="badge bg-danger">Pendente</span></td>
-              <td><button class="btn btn-sm btn-outline-dark">Detalhes</button></td>
-            </tr>
-            <tr>
-              <td>#04</td>
-              <td>Tech Store Paraná</td>
-              <td>Botiatuva</td>
-              <td><span class="badge bg-warning text-dark">Em Rota</span></td>
-              <td><button class="btn btn-sm btn-outline-dark">Detalhes</button></td>
-            </tr>
-            <tr>
-              <td>#05</td>
-              <td>Gráfica Matriz CL</td>
-              <td>Centro - Campo Largo</td>
-              <td><span class="badge bg-info text-dark">Finalizado</span></td>
-              <td><button class="btn btn-sm btn-outline-dark">Detalhes</button></td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm p-3">
+        <p class="text-muted mb-1">Concluídas</p>
+        <div class="numero verde">02</div>
+        <small class="text-muted">Entregas finalizadas</small>
       </div>
     </div>
-  </main>
-
-  <div class="modal fade" id="modalNovoRegistro" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header bg-dark text-white">
-          <h5 class="modal-title fw-bold">Cadastrar Nova Entrega</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
-        </div>
-        <div class="modal-body">
-          <form>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Destinatário</label>
-              <input type="text" class="form-control" placeholder="Nome do cliente ou empresa" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Bairro / Rota</label>
-              <input type="text" class="form-control" placeholder="Ex: Centro - Campo Largo" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Status Inicial</label>
-              <select class="form-select">
-                <option value="pendente">Pendente</option>
-                <option value="rota">Em Rota</option>
-                <option value="finalizado">Finalizado</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-danger w-100 fw-semibold">Salvar Registro</button>
-          </form>
-        </div>
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm p-3">
+        <p class="text-muted mb-1">Em andamento</p>
+        <div class="numero laranja">03</div>
+        <small class="text-muted">Entregas pendentes ou em rota</small>
       </div>
     </div>
   </div>
 
-  <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
-    <div class="container">
-      <small>Curso Técnico em Desenvolvimento de Sistemas • SESI/SENAI Campo Largo</small>
+  <div class="card shadow-sm">
+    <div class="card-header bg-white p-3">
+      <h5 class="fw-bold titulo mb-0">Últimas movimentações</h5>
     </div>
-  </footer>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Código</th>
+            <th>Destinatário</th>
+            <th>Região</th>
+            <th>Previsão</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#101</td>
+            <td>Alpha Comércio</td>
+            <td>Centro</td>
+            <td>27/11/2026</td>
+            <td><span class="badge bg-success">Concluída</span></td>
+            <td><button class="btn btn-sm btn-outline-primary">Detalhes</button></td>
+          </tr>
+          <tr>
+            <td>#102</td>
+            <td>Beta Tecnologia</td>
+            <td>Vila Bancária</td>
+            <td>28/11/2026</td>
+            <td><span class="badge bg-warning text-dark">Em rota</span></td>
+            <td><button class="btn btn-sm btn-outline-primary">Detalhes</button></td>
+          </tr>
+          <tr>
+            <td>#103</td>
+            <td>Studio Criativo</td>
+            <td>Águas Claras</td>
+            <td>29/11/2026</td>
+            <td><span class="badge bg-danger">Pendente</span></td>
+            <td><button class="btn btn-sm btn-outline-primary">Detalhes</button></td>
+          </tr>
+          <tr>
+            <td>#104</td>
+            <td>Nova Era Store</td>
+            <td>Botiatuva</td>
+            <td>28/11/2026</td>
+            <td><span class="badge bg-warning text-dark">Em rota</span></td>
+            <td><button class="btn btn-sm btn-outline-primary">Detalhes</button></td>
+          </tr>
+          <tr>
+            <td>#105</td>
+            <td>Prime Distribuidora</td>
+            <td>Centro</td>
+            <td>27/11/2026</td>
+            <td><span class="badge bg-success">Concluída</span></td>
+            <td><button class="btn btn-sm btn-outline-primary">Detalhes</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div class="modal fade" id="modalNovo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header text-white" style="background:#14213d;">
+        <h5 class="modal-title fw-bold">Cadastrar nova entrega</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="destinatario" class="form-label fw-semibold">Nome do destinatário</label>
+            <input type="text" id="destinatario" class="form-control" placeholder="Nome do cliente ou empresa" required>
+          </div>
+          <div class="mb-3">
+            <label for="regiao" class="form-label fw-semibold">Região / Bairro</label>
+            <input type="text" id="regiao" class="form-control" placeholder="Ex: Centro" required>
+          </div>
+          <div class="mb-3">
+            <label for="previsao" class="form-label fw-semibold">Data prevista</label>
+            <input type="date" id="previsao" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="status" class="form-label fw-semibold">Status da entrega</label>
+            <select id="status" class="form-select">
+              <option value="Pendente">Pendente</option>
+              <option value="Em rota">Em rota</option>
+              <option value="Concluída">Concluída</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-log w-100 fw-semibold">Salvar entrega</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="text-white-50 text-center py-3 mt-auto">
+  <small>LOGITRACK • Gestão Inteligente de Entregas • Projeto acadêmico</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,90 +1,111 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desafio 03 - Lançamento de Evento</title>
+  <title>Desafio 03 - NEXT LEVEL Festival</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f4f2fa; }
+    .navbar, footer { background: #17132c; }
+    .hero { background: linear-gradient(120deg,#24164f,#5136a8); }
+    .hero h1 { color: #a9f3ff; }
+    .card { border: 0; border-radius: 16px; }
+    .icone { font-size: 38px; }
+    .btn-festival { background: #a9f3ff; color: #17132c; }
+    .btn-festival:hover { background: white; color: #17132c; }
+  </style>
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">DS • Bootstrap 5</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPortifolio" aria-controls="menuPortifolio" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="collapse navbar-collapse" id="menuPortifolio">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio01.html">Desafio 01</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
-          <li class="nav-item"><a class="nav-link active" href="desafio03.html">Desafio 03</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
-          <li class="nav-item"><a class="nav-link" href="desafio05.html">Desafio 05</a></li>
-        </ul>
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="../index.html">NEXUS DIGITAL</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio01.html">Desafio 01</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
+        <li class="nav-item"><a class="nav-link active" href="desafio03.html">Desafio 03</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
+        <li class="nav-item"><a class="nav-link" href="desafio05.html">Desafio 05</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero text-white py-5">
+  <div class="container py-4">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="badge bg-info text-dark mb-3">TECNOLOGIA • INOVAÇÃO • CONEXÕES</span>
+        <h1 class="display-3 fw-bold">NEXT LEVEL</h1>
+        <h2 class="h3 fw-semibold">O futuro começa agora.</h2>
+        <p class="lead my-4">Um encontro para apaixonados por tecnologia, programação, inteligência artificial e criatividade. Descubra novas ideias e conecte-se com o futuro.</p>
+        <p class="fw-semibold">📍 Centro de Eventos • Curitiba | 18 e 19 de setembro de 2026</p>
+        <a href="#inscricao" class="btn btn-festival btn-lg fw-bold">Garantir minha vaga</a>
+      </div>
+      <div class="col-lg-5 text-center mt-4 mt-lg-0">
+        <img src="https://placehold.co/500x350/17132c/a9f3ff?text=NEXT+LEVEL+2026" alt="Identidade visual do festival" class="img-fluid rounded-4 shadow-lg">
       </div>
     </div>
-  </nav>
+  </div>
+</header>
 
-  <header class="bg-warning text-dark py-5 shadow-sm">
-    <div class="container py-4">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <span class="badge bg-danger mb-2">Campo Largo • Edição 2026</span>
-          <h1 class="display-4 fw-bold">Anarchy Arena E-Sports</h1>
-          <p class="lead my-4">O maior campeonato gamer e festival de cultura pop da região. Monte sua equipe e dispute prêmios incríveis no palco principal.</p>
-          <button class="btn btn-danger btn-lg fw-semibold">Inscrever Equipe Agora</button>
-        </div>
-        <div class="col-lg-5 text-center mt-4 mt-lg-0">
-          <img src="https://placehold.co/450x300/212529/ffc107?text=ANARCHY+ARENA" alt="Arena do Evento" class="img-fluid rounded shadow">
-        </div>
-      </div>
-    </div>
-  </header>
+<main class="container my-5 flex-grow-1">
+  <h2 class="text-center fw-bold mb-2">Por que participar?</h2>
+  <p class="text-center text-muted mb-4">Uma experiência feita para quem quer ir além.</p>
 
-  <main class="container my-5 flex-grow-1">
-    <h2 class="text-center fw-bold mb-4">Diferenciais do Campeonato</h2>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <span class="badge bg-danger mb-2">Prêmios</span>
-            <h5 class="card-title fw-bold">Premiação em Dinheiro</h5>
-            <p class="card-text text-muted">Mais de R$ 10.000 distribuídos entre as equipes vencedoras e troféus exclusivos.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <span class="badge bg-info text-dark mb-2">Hardware</span>
-            <h5 class="card-title fw-bold">Setup Profissional</h5>
-            <p class="card-text text-muted">Computadores de última geração, monitores 240Hz e internet dedicada de fibra ótica.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <span class="badge bg-warning text-dark mb-2">Ao Vivo</span>
-            <h5 class="card-title fw-bold">Transmissão Oficial</h5>
-            <p class="card-text text-muted">Todas as finais transmitidas ao vivo com narração profissional e telão na arena.</p>
-          </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm p-3">
+        <div class="card-body">
+          <div class="icone mb-3">💻</div>
+          <span class="badge bg-primary mb-2">Aprendizado</span>
+          <h5 class="fw-bold">Workshops Práticos</h5>
+          <p class="text-muted">Atividades de programação, desenvolvimento web e criação de projetos tecnológicos.</p>
         </div>
       </div>
     </div>
-  </main>
 
-  <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
-    <div class="container">
-      <small>Curso Técnico em Desenvolvimento de Sistemas • SESI/SENAI Campo Largo</small>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm p-3">
+        <div class="card-body">
+          <div class="icone mb-3">🚀</div>
+          <span class="badge bg-info text-dark mb-2">Inovação</span>
+          <h5 class="fw-bold">Novas Tecnologias</h5>
+          <p class="text-muted">Conheça tendências de inteligência artificial, robótica e transformação digital.</p>
+        </div>
+      </div>
     </div>
-  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm p-3">
+        <div class="card-body">
+          <div class="icone mb-3">🤝</div>
+          <span class="badge bg-warning text-dark mb-2">Networking</span>
+          <h5 class="fw-bold">Conexões Reais</h5>
+          <p class="text-muted">Conheça profissionais, estudantes e empresas que estão construindo o futuro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5 p-4 rounded-4 hero text-white" id="inscricao">
+    <h3 class="fw-bold">Prepare-se para o próximo nível!</h3>
+    <p>Inscrições abertas para estudantes e profissionais.</p>
+    <a href="mailto:inscricoes@nextlevel.com" class="btn btn-festival fw-bold">Solicitar inscrição</a>
+  </div>
+</main>
+
+<footer class="text-white-50 text-center py-3 mt-auto">
+  <small>NEXT LEVEL 2026 • Festival de Tecnologia e Inovação</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
